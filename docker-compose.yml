@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    container_name: pw19_nis2_db
+    environment:
+      POSTGRES_DB: nis2_registry
+      POSTGRES_USER: nis2_user
+      POSTGRES_PASSWORD: nis2_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pw19_pgdata:/var/lib/postgresql/data
+      - ./:/workspace:ro
+    working_dir: /workspace
+
+volumes:
+  pw19_pgdata:

@@ -1,0 +1,40 @@
+digraph ER {
+  graph [rankdir=LR, splines=ortho, nodesep=0.6, ranksep=1.0, bgcolor="white", pad=0.2];
+  node [shape=record, fontname="Arial", fontsize=10, margin="0.08,0.05"];
+  edge [arrowsize=0.7];
+
+  organization [label="{organization|PK organization_id|legal_name|sector_code|nis_classification|version}"];
+  asset_type [label="{asset_type|PK asset_type_id|code|name}"];
+  supplier [label="{supplier|PK supplier_id|supplier_code|risk_level|version}"];
+
+  asset [label="{asset|PK asset_id|FK organization_id|FK asset_type_id|asset_code|criticality|version}"];
+  service [label="{service|PK service_id|FK organization_id|service_code|criticality|version}"];
+  contact [label="{contact|PK contact_id|FK organization_id|contact_code|role_title|is_nis_contact|version}"];
+
+  asset_dependency [label="{asset_dependency|PK/FK asset_id|PK/FK depends_on_asset_id|dependency_type}"];
+  service_asset [label="{service_asset|PK/FK service_id|PK/FK asset_id|dependency_role}"];
+  service_supplier [label="{service_supplier|PK/FK service_id|PK/FK supplier_id|PK dependency_type|is_critical}"];
+  asset_responsibility [label="{asset_responsibility|PK/FK asset_id|PK/FK contact_id|PK responsibility_role}"];
+  service_responsibility [label="{service_responsibility|PK/FK service_id|PK/FK contact_id|PK responsibility_role}"];
+  audit_log [label="{audit_log|PK audit_id|table_name|operation|record_data|previous_data|changed_at}"];
+
+  {rank=same; asset_type; organization; supplier;}
+  {rank=same; asset; service; contact;}
+  {rank=same; asset_dependency; service_asset; service_supplier; asset_responsibility; service_responsibility;}
+
+  organization -> asset;
+  organization -> service;
+  organization -> contact;
+  asset_type -> asset;
+  service -> service_asset;
+  asset -> service_asset;
+  asset -> asset_dependency;
+  asset_dependency -> asset [constraint=false];
+  service -> service_supplier;
+  supplier -> service_supplier;
+  asset -> asset_responsibility;
+  contact -> asset_responsibility;
+  service -> service_responsibility;
+  contact -> service_responsibility;
+  organization -> audit_log [style=dashed, constraint=false];
+}
